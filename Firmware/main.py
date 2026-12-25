@@ -2,25 +2,12 @@ from kb import MacroPad
 from kmk.keys import KC
 from kmk.extensions.media_keys import MediaKeys
 from kmk.modules.encoder import EncoderHandler
-from kmk.extensions.rgb import RGB, AnimationModes
 
 
 keyboard = MacroPad()
 
 # Add media keys extension for volume and media controls
 keyboard.extensions.append(MediaKeys())
-
-
-rgb = RGB(
-    pixel_pin=keyboard.rgb_pin,  # Data pin from kb.py
-    num_pixels=keyboard.num_pixels, 
-    animation_mode=AnimationModes.BREATHING_RAINBOW, 
-    val_default=77,  # Brightness, 0-255 (about 30%)
-    val_step=13,  # About 5% per step
-    val_limit=204,  # About 80% maximum
-    animation_speed=2, 
-)
-keyboard.extensions.append(rgb)
 
 # Set up the rotary encoder module
 encoder_handler = EncoderHandler()

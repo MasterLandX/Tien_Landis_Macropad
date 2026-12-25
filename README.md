@@ -7,7 +7,6 @@ My Macropad design using 5 keys along with a rotary encoder.
 BOM: 
 - 5x Kalih Box Jade Switches
 - 1x EC11 Rotary Encoder
-- 2x SK6812 MINI Leds
 - 1x XIAO RP2040
 - 5x Blank DSA Keycaps
 - 4x M3x16 Bolt

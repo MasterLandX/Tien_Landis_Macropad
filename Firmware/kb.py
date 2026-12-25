@@ -25,7 +25,3 @@ class MacroPad(KMKKeyboard):
         self.encoder_a = board.D2       # GPIO28
         self.encoder_b = board.D1       # GPIO27
         self.encoder_button = board.D0  # GPIO26
-
-        # RGB LED data pin for SK6812MINI LEDs
-        self.rgb_pin = board.D4  # GPIO6
-        self.num_pixels = 2  # D1 and D2 on your board
