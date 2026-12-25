@@ -15,9 +15,9 @@ rgb = RGB(
     pixel_pin=keyboard.rgb_pin,  # Data pin from kb.py
     num_pixels=keyboard.num_pixels, 
     animation_mode=AnimationModes.BREATHING_RAINBOW, 
-    brightness=0.3, 
-    brightness_step=0.05, 
-    brightness_limit=0.8, 
+    val_default=77,  # Brightness, 0-255 (about 30%)
+    val_step=13,  # About 5% per step
+    val_limit=204,  # About 80% maximum
     animation_speed=2, 
 )
 keyboard.extensions.append(rgb)
@@ -28,30 +28,30 @@ keyboard.modules.append(encoder_handler)
 
 
 encoder_handler.pins = (
-    (keyboard.encoder_a, keyboard.encoder_b, None),  # (Pin A, Pin B, Button Pin)
+    (keyboard.encoder_a, keyboard.encoder_b, keyboard.encoder_button),  # (Pin A, Pin B, Button Pin)
 )
 
-# Map encoder rotation to volume up/down
+# Map encoder rotation to volume and the encoder button to mute
 encoder_handler.map = [
-    ((KC.VOLU, KC.VOLD),),  # Clockwise = Volume Up, Counter-clockwise = Volume Down
+    ((KC.VOLD, KC.VOLU, KC.MUTE),),  # (Counter-clockwise, Clockwise, Press)
 ]
 
 
 keyboard.keymap = [
     [
-        # Button 1 (SW1 - GP10): Copy
+        # Button 1 (SW1 - D10): Copy
         KC.LGUI(KC.C),
         
-        # Button 2 (SW2 - GP9): Paste
+        # Button 2 (SW2 - D9): Paste
         KC.LGUI(KC.V),
         
-        # Button 3 (SW3 - GP8): Undo
+        # Button 3 (SW3 - D8): Undo
         KC.LGUI(KC.Z),
         
-        # Button 4 (SW4 - GP29): Play/Pause media
+        # Button 4 (SW4 - D7): Play/Pause media
         KC.MEDIA_PLAY_PAUSE,
         
-        # Button 5 (SW5 - GP28): Mute/Unmute audio
+        # Button 5 (SW5 - D6): Mute/Unmute audio
         KC.MUTE,
     ]
 ]
